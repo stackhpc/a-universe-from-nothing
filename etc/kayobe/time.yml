@@ -35,7 +35,7 @@
 
 # Force synchronisation from NTP sources. This methods may jump the clock by
 # large values which can cause issues with some software. Disabled by default.
-#ntp_force_sync:
+ntp_force_sync: yes
 
 # Maximum number of tries used by the `chronyc waitsync` command. Only used
 # when ntp_force_sync is true. Default is 60 which waits for a maximum of 10
