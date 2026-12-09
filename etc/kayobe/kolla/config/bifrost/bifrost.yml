@@ -3,7 +3,20 @@
 create_ipa_image: false
 download_ipa: true
 
+{% if os_distribution == 'rocky' and os_release == '10' %}
+ipa_download_distro: centos10
+{% endif %}
+
 # Use a locally hosted cloud image.
 download_custom_deploy_image: true
 upstream_deploy_image_distribution: "{{ os_distribution }}"
 upstream_deploy_image_release: "{{ os_release }}"
+
+{% if os_distribution == 'rocky' and os_release == '10' %}
+deploy_image_sources:
+  rocky:
+    "10":
+      image: "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-GenericCloud-Base.latest.x86_64.qcow2"
+      checksum: "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/CHECKSUM"
+      checksum_algorithm: "sha256"
+{% endif %}
